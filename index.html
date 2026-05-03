@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Coates · Settlement Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: #F5F6F8; color: #1F2533;
+      font-feature-settings: "ss01", "cv11";
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.005em;
+    }
+    .topbar {
+      height: 48px; background: #0E1A36; color: #E5E9F2;
+      display: flex; align-items: center; padding: 0 22px; gap: 14px;
+      font-size: 14px; font-weight: 500;
+    }
+    .topbar .logo { font-weight: 600; letter-spacing: 0.02em; }
+    .topbar .right { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 12px; color: #9AA3B7; }
+    .topbar .avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, #FFB088, #E07856);
+      display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #fff;
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+    .hero {
+      max-width: 1080px; margin: 0 auto; padding: 56px 32px 24px;
+    }
+    .hero .eyebrow {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #4F65FF; font-weight: 600; margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 32px; font-weight: 600; letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .hero p {
+      font-size: 14.5px; color: #4A5470; line-height: 1.6;
+      max-width: 620px;
+    }
+    .grid {
+      max-width: 1080px; margin: 0 auto; padding: 24px 32px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .card {
+      background: #fff; border: 1px solid #E6E9EF; border-radius: 12px;
+      padding: 28px; cursor: pointer;
+      transition: transform 160ms, box-shadow 160ms, border-color 160ms;
+      display: block; text-decoration: none; color: inherit;
+      position: relative; overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15,26,54,0.08);
+      border-color: #4F65FF;
+    }
+    .card .icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: grid; place-items: center; margin-bottom: 18px;
+      color: #fff;
+    }
+    .card.settlements .icon { background: linear-gradient(135deg, #4F65FF, #6E4FE6); }
+    .card.recon .icon { background: linear-gradient(135deg, #1B7F4A, #2EAB6A); }
+    .card h2 {
+      font-size: 18px; font-weight: 600; margin: 0 0 6px; color: #1F2533;
+    }
+    .card .desc { font-size: 13px; color: #4A5470; line-height: 1.55; }
+    .card ul {
+      margin: 16px 0 0; padding: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .card ul li {
+      font-size: 12px; color: #6B7388;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card ul li::before {
+      content: ''; width: 4px; height: 4px; border-radius: 50%; background: #4F65FF;
+      flex-shrink: 0;
+    }
+    .card .arrow {
+      position: absolute; top: 28px; right: 28px;
+      color: #C7CDDB; transition: color 160ms, transform 160ms;
+    }
+    .card:hover .arrow { color: #4F65FF; transform: translateX(3px); }
+    .footer {
+      max-width: 1080px; margin: 0 auto; padding: 0 32px 40px;
+      font-size: 12px; color: #9AA3B7;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #E6E9EF; padding-top: 22px;
+    }
+    .footer .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 12px;
+      background: #EEF0FF; color: #4F65FF; font-weight: 600;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="logo">Coates Settlement Operations</span>
+    <div class="right">
+      <span>20 Jan – 19 Feb 2026 billing cycle</span>
+      <div class="avatar">JS</div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Internal · Finance Operations</div>
+    <h1>Two portals. One reconciliation flow.</h1>
+    <p>Settlements computes what we owe each carrier from trip telemetry, PODs, and rate cards. Carrier Payables reconciles the invoices carriers send back. Pick a portal to enter — they share data and you can jump between them at any time.</p>
+  </section>
+
+  <main class="grid">
+    <a class="card settlements" href="settlements/index.html">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/>
+        </svg>
+      </div>
+      <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+      <h2>Settlements</h2>
+      <div class="desc">Compute carrier payouts from trip telemetry. Review charges, audit AI suggestions, approve PODs.</div>
+      <ul>
+        <li>9 trips · $27,530 total payable this cycle</li>
+        <li>AI Suggest buckets: Approve · Review · Reject</li>
+        <li>POD viewer · GPS detention proof · Charge breakup</li>
+      </ul>
+    </a>
+
+    <a class="card recon" href="invoice-recon/index.html">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </div>
+      <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+      <h2>Carrier Payables</h2>
+      <div class="desc">Reconcile invoices carriers send against what Settlements computed. Approve clean invoices, reject discrepancies.</div>
+      <ul>
+        <li>9 invoices · 5 in review · 2 approved · 2 rejected</li>
+        <li>PDF preview · Line-item match · AI flag detection</li>
+        <li>Cross-link to Settlements for trip drill-down</li>
+      </ul>
+    </a>
+  </main>
+
+  <div class="footer">
+    <div>Built for Coates · Demo data · Australian operations</div>
+    <span class="pill">v1.0 · Beta</span>
+  </div>
+</body>
+</html>
